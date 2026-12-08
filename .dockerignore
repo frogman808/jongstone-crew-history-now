@@ -1,0 +1,6 @@
+node_modules
+data
+output
+web/dist
+.env
+.claude

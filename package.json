@@ -1,0 +1,44 @@
+{
+  "name": "history-video-studio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 역사 교육 영상 자동 제작 플랫폼 (고급캡스톤디자인 · 종스톤크루)",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/main.ts",
+    "build": "vite build web",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env server/main.ts",
+    "test": "rm -rf data/_test && DATA_DIR=$PWD/data/_test OUTPUT_ROOT=$PWD/data/_test/output LOG_LEVEL=error node --test --test-concurrency=1 'server/tests/*.test.ts'",
+    "eval": "node knowledge/eval/run.ts",
+    "tune": "node knowledge/eval/train.ts",
+    "finetune": "data/venv-embed/bin/python knowledge/eval/finetune.py",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "migrate": "node --env-file-if-exists=.env server/cli.ts migrate",
+    "migrate:status": "node --env-file-if-exists=.env server/cli.ts migrate:status",
+    "user:create": "node --env-file-if-exists=.env server/cli.ts user:create",
+    "user:list": "node --env-file-if-exists=.env server/cli.ts user:list",
+    "db:backup": "node --env-file-if-exists=.env server/cli.ts db:backup",
+    "demo:data": "node scripts/build-demo-data.ts",
+    "build:demo": "VITE_DEMO=1 vite build web --outDir dist-demo"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.126.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@napi-rs/canvas": "^1.0.11",
+    "gsap": "^3.15.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "hyperframes": "^0.9.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}

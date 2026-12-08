@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+output/
+web/dist/
+.DS_Store
+
+# 저장소에 올리지 않는 것: DB 백업, 모델 가중치, 외부 원자료·허락 메일, 개인정보가 든 보고서
+*.db
+*.onnx
+*.safetensors
+web/dist-demo/
+.claude/
+knowledge/sources/
+knowledge/permission/
+docs/중간보고/
+docs/최종보고/
+docs/*.pdf
+docs/demo_shots/kmong.jpg
+docs/RAG비교/result.json
